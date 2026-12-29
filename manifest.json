@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Cover Unison",
+  "version": "1.0.0",
+  "description": "YouTubeのカバー動画をリストに集めて、2本を同じところで合わせて聴き比べます。",
+  "minimum_chrome_version": "111",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": { "default_title": "Cover Unison", "default_popup": "popup.html" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage"],
+  "web_accessible_resources": [{ "resources": ["ear.js", "stage.html"], "matches": ["https://www.youtube.com/*"] }],
+  "content_scripts": [
+    { "matches": ["https://www.youtube.com/*"], "js": ["place.js", "shared.js", "ui.js", "find.js", "sound.js", "video.js", "pane.js", "host.js"], "run_at": "document_start", "all_frames": true }
+  ]
+}
